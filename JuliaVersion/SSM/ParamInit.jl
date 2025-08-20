@@ -45,14 +45,13 @@ nzhalf=Int(nz/2)
 nzfhalf=Int(nzf/2)
 ndof=info.nrom
 
-a=collect(multiexponents(ndof,p)) # 注意这个函数multiexponents属于Combinatorics库
+a=collect(multiexponents(ndof,p)) 
 lena=length(a)
 corresp=zeros(Int64,lena)
 nc=0
-#corresp=[i for i in 1:lena] 
+
 for i in 1:lena
   orderna=sum(a[i][nz+1:ndof])
-#  println(orderna)
   if orderna <= info.max_orderNA  
     b=[a[i][nzhalf+1:nz]; a[i][1:nzhalf]; a[i][nz+nzfhalf+1:ndof]; a[i][nz+1:nz+nzfhalf]]
     if corresp[i]==0
